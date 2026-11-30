@@ -1092,6 +1092,7 @@ class AsyncPublicApiClient:
         time_in_force: TimeInForce = TimeInForce.DAY,
         expiration_time: Optional[datetime] = None,
         validate_order: Optional[bool] = None,
+        equity_market_session: Optional[EquityMarketSession] = None,
         account_id: Optional[str] = None,
     ) -> PreflightMultiLegResponse:
         """Preflight a Bear Call Spread (CALL credit spread). Async.
@@ -1108,6 +1109,7 @@ class AsyncPublicApiClient:
             time_in_force=time_in_force,
             expiration_time=expiration_time,
             validate_order=validate_order,
+            equity_market_session=equity_market_session,
         )
         return await self.perform_multi_leg_preflight_calculation(request, account_id)
 
@@ -1121,6 +1123,7 @@ class AsyncPublicApiClient:
         time_in_force: TimeInForce = TimeInForce.DAY,
         expiration_time: Optional[datetime] = None,
         validate_order: Optional[bool] = None,
+        equity_market_session: Optional[EquityMarketSession] = None,
         account_id: Optional[str] = None,
     ) -> PreflightMultiLegResponse:
         """Preflight a Bull Call Spread (CALL debit spread). Async.
@@ -1137,6 +1140,7 @@ class AsyncPublicApiClient:
             time_in_force=time_in_force,
             expiration_time=expiration_time,
             validate_order=validate_order,
+            equity_market_session=equity_market_session,
         )
         return await self.perform_multi_leg_preflight_calculation(request, account_id)
 
@@ -1150,6 +1154,7 @@ class AsyncPublicApiClient:
         time_in_force: TimeInForce = TimeInForce.DAY,
         expiration_time: Optional[datetime] = None,
         validate_order: Optional[bool] = None,
+        equity_market_session: Optional[EquityMarketSession] = None,
         account_id: Optional[str] = None,
     ) -> PreflightMultiLegResponse:
         """Preflight a Bull Put Spread (PUT credit spread). Async.
@@ -1166,6 +1171,7 @@ class AsyncPublicApiClient:
             time_in_force=time_in_force,
             expiration_time=expiration_time,
             validate_order=validate_order,
+            equity_market_session=equity_market_session,
         )
         return await self.perform_multi_leg_preflight_calculation(request, account_id)
 
@@ -1179,6 +1185,7 @@ class AsyncPublicApiClient:
         time_in_force: TimeInForce = TimeInForce.DAY,
         expiration_time: Optional[datetime] = None,
         validate_order: Optional[bool] = None,
+        equity_market_session: Optional[EquityMarketSession] = None,
         account_id: Optional[str] = None,
     ) -> PreflightMultiLegResponse:
         """Preflight a Bear Put Spread (PUT debit spread). Async.
@@ -1195,6 +1202,7 @@ class AsyncPublicApiClient:
             time_in_force=time_in_force,
             expiration_time=expiration_time,
             validate_order=validate_order,
+            equity_market_session=equity_market_session,
         )
         return await self.perform_multi_leg_preflight_calculation(request, account_id)
 

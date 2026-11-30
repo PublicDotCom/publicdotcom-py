@@ -34,6 +34,7 @@ from .models.option import (
     PreflightMultiLegResponse,
 )
 from .models.order import (
+    EquityMarketSession,
     OpenCloseIndicator,
     OrderExpirationRequest,
     OrderSide,
@@ -386,6 +387,7 @@ def _build_two_leg_spread_request(
     time_in_force: TimeInForce,
     expiration_time: Optional[datetime],
     validate_order: Optional[bool],
+    equity_market_session: Optional[EquityMarketSession] = None,
 ) -> PreflightMultiLegRequest:
     """Validate the two legs and construct a ``PreflightMultiLegRequest``.
 
@@ -436,6 +438,7 @@ def _build_two_leg_spread_request(
                 ratio_quantity=1,
             ),
         ],
+        equity_market_session=equity_market_session,
         validate_order=validate_order,
     )
 

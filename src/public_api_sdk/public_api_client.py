@@ -1095,6 +1095,7 @@ class PublicApiClient:
         time_in_force: TimeInForce = TimeInForce.DAY,
         expiration_time: Optional[datetime] = None,
         validate_order: Optional[bool] = None,
+        equity_market_session: Optional[EquityMarketSession] = None,
         account_id: Optional[str] = None,
     ) -> PreflightMultiLegResponse:
         """Preflight a Bear Call Spread (CALL credit spread).
@@ -1116,6 +1117,9 @@ class PublicApiClient:
             validate_order: If ``False``, runs a hypothetical "what-if"
                 preflight that doesn't check the order against current account
                 state. Server defaults to ``True``.
+            equity_market_session: Market session to evaluate the order in
+                (``CORE``, ``EXTENDED`` or ``TWENTY_FOUR_HOURS``). Omitted
+                when ``None``; the server defaults to ``CORE``.
             account_id: Account ID (optional when ``default_account_number``
                 is set on the client).
 
@@ -1139,6 +1143,7 @@ class PublicApiClient:
             time_in_force=time_in_force,
             expiration_time=expiration_time,
             validate_order=validate_order,
+            equity_market_session=equity_market_session,
         )
         return self.perform_multi_leg_preflight_calculation(request, account_id)
 
@@ -1152,6 +1157,7 @@ class PublicApiClient:
         time_in_force: TimeInForce = TimeInForce.DAY,
         expiration_time: Optional[datetime] = None,
         validate_order: Optional[bool] = None,
+        equity_market_session: Optional[EquityMarketSession] = None,
         account_id: Optional[str] = None,
     ) -> PreflightMultiLegResponse:
         """Preflight a Bull Call Spread (CALL debit spread).
@@ -1169,6 +1175,8 @@ class PublicApiClient:
             time_in_force: ``DAY`` (default) or ``GTD``.
             expiration_time: Required when ``time_in_force`` is ``GTD``.
             validate_order: If ``False``, skips account-state validation.
+            equity_market_session: Market session (``CORE``, ``EXTENDED`` or
+                ``TWENTY_FOUR_HOURS``). Omitted when ``None``.
             account_id: Account ID (optional when ``default_account_number``
                 is set on the client).
 
@@ -1189,6 +1197,7 @@ class PublicApiClient:
             time_in_force=time_in_force,
             expiration_time=expiration_time,
             validate_order=validate_order,
+            equity_market_session=equity_market_session,
         )
         return self.perform_multi_leg_preflight_calculation(request, account_id)
 
@@ -1202,6 +1211,7 @@ class PublicApiClient:
         time_in_force: TimeInForce = TimeInForce.DAY,
         expiration_time: Optional[datetime] = None,
         validate_order: Optional[bool] = None,
+        equity_market_session: Optional[EquityMarketSession] = None,
         account_id: Optional[str] = None,
     ) -> PreflightMultiLegResponse:
         """Preflight a Bull Put Spread (PUT credit spread).
@@ -1219,6 +1229,8 @@ class PublicApiClient:
             time_in_force: ``DAY`` (default) or ``GTD``.
             expiration_time: Required when ``time_in_force`` is ``GTD``.
             validate_order: If ``False``, skips account-state validation.
+            equity_market_session: Market session (``CORE``, ``EXTENDED`` or
+                ``TWENTY_FOUR_HOURS``). Omitted when ``None``.
             account_id: Account ID (optional when ``default_account_number``
                 is set on the client).
 
@@ -1236,6 +1248,7 @@ class PublicApiClient:
             time_in_force=time_in_force,
             expiration_time=expiration_time,
             validate_order=validate_order,
+            equity_market_session=equity_market_session,
         )
         return self.perform_multi_leg_preflight_calculation(request, account_id)
 
@@ -1249,6 +1262,7 @@ class PublicApiClient:
         time_in_force: TimeInForce = TimeInForce.DAY,
         expiration_time: Optional[datetime] = None,
         validate_order: Optional[bool] = None,
+        equity_market_session: Optional[EquityMarketSession] = None,
         account_id: Optional[str] = None,
     ) -> PreflightMultiLegResponse:
         """Preflight a Bear Put Spread (PUT debit spread).
@@ -1265,6 +1279,8 @@ class PublicApiClient:
             time_in_force: ``DAY`` (default) or ``GTD``.
             expiration_time: Required when ``time_in_force`` is ``GTD``.
             validate_order: If ``False``, skips account-state validation.
+            equity_market_session: Market session (``CORE``, ``EXTENDED`` or
+                ``TWENTY_FOUR_HOURS``). Omitted when ``None``.
             account_id: Account ID (optional when ``default_account_number``
                 is set on the client).
 
@@ -1282,6 +1298,7 @@ class PublicApiClient:
             time_in_force=time_in_force,
             expiration_time=expiration_time,
             validate_order=validate_order,
+            equity_market_session=equity_market_session,
         )
         return self.perform_multi_leg_preflight_calculation(request, account_id)
 

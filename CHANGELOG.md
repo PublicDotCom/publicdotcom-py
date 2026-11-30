@@ -2,7 +2,7 @@
 
 All notable changes to `publicdotcom-py` are documented here.
 
-## 0.2.2 — 2026-11-25
+## 0.2.2 — 2026-11-30
 
 ### Fixed
 - Orders with type `TRAILING_STOP` or `TRAILING_STOP_LIMIT` (the trailing
@@ -27,6 +27,13 @@ All notable changes to `publicdotcom-py` are documented here.
 - `OrderResponseInstrument` and `LegResponseInstrument`: the lenient
   instrument models used by responses (subclasses of `OrderInstrument` and
   `LegInstrument`).
+- `equity_market_session` (`EquityMarketSession`: `CORE`, `EXTENDED`,
+  `TWENTY_FOUR_HOURS`) on `PreflightMultiLegRequest`, sent as
+  `equityMarketSession` and omitted when `None`. The four
+  `preflight_*_spread` client methods (sync and async) take it as a keyword
+  argument. The SDK doesn't restrict which sessions a strategy may use; the
+  API decides. `MultilegOrderRequest` doesn't get the field: the API's
+  multi-leg order body doesn't list it.
 
 ### Upgrading
 - No code changes needed. Order enum fields in responses may now be a raw
