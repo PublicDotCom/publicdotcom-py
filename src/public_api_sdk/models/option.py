@@ -13,6 +13,7 @@ from pydantic import (
 )
 
 from .order import (
+    EquityMarketSession,
     LegInstrument,
     LegInstrumentType,
     OpenCloseIndicator,
@@ -194,6 +195,16 @@ class PreflightMultiLegRequest(MultilegValidationMixin, BaseModel):
     legs: List[OrderLegRequest] = Field(
         ...,
         description="From 2-6 legs. There can be at most 1 equity leg",
+    )
+    equity_market_session: Optional[EquityMarketSession] = Field(
+        None,
+        validation_alias=AliasChoices("equity_market_session", "equityMarketSession"),
+        serialization_alias="equityMarketSession",
+        description=(
+            "The market session for equity legs (CORE, EXTENDED or"
+            " TWENTY_FOUR_HOURS). Omitted when None; the server defaults to"
+            " CORE. Which sessions a strategy may use is decided by the API."
+        ),
     )
     validate_order: Optional[bool] = Field(
         None,
